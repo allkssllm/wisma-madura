@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WISMA - Wisata Madura</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top navbar-dark p-3" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                WISMA <span class="text-warning">.</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#destinasi">Destinasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#peta">Peta Lokasi</a></li>
+                </ul>
+                <a href="#kontak" class="btn btn-outline-warning ms-3 rounded-pill px-4">Kontak Pemandu</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home"
+        class="d-flex align-items-center justify-content-center text-center text-white vh-100 position-relative">
+        <div class="overlay"></div>
+
+        <div class="container position-relative z-2 fade-in-up">
+            <h4 class="text-warning ls-2 mb-3">Toreh! Amain ka Madura</h4>
+            <h1 class="display-3 fw-bold mb-4 font-playfair">
+                Jelajahi Keindahan <br> Pulau Garam
+            </h1>
+            <p class="lead mb-5 w-75 mx-auto font-poppins">
+                Inovasi platform digital untuk pelestarian budaya dan pariwisata Madura
+                menuju Indonesia yang berkelanjutan.
+            </p>
+            <a href="#destinasi" class="btn btn-warning btn-lg rounded-pill px-5 py-3 text-dark fw-bold shadow-lg">
+                Mulai Eksplorasi <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <section id="destinasi" class="py-5 bg-light">
+        <div class="container py-5">
+
+            <div class="text-center mb-5 fade-in-scroll">
+                <h6 class="text-primary fw-bold ls-2 text-uppercase">Destinasi Unggulan</h6>
+                <h2 class="display-5 font-playfair fw-bold mb-3">Jelajahi Surga Tersembunyi</h2>
+                <div class="divider mx-auto bg-warning"></div>
+            </div>
+
+            <div class="row mb-5 fade-in-scroll">
+                <div class="col-12 d-flex justify-content-center gap-3 flex-wrap">
+                    <button class="btn btn-filter active" data-filter="all">Semua</button>
+                    <button class="btn btn-filter" data-filter="alam">Wisata Alam</button>
+                    <button class="btn btn-filter" data-filter="budaya">Budaya & Religi</button>
+                </div>
+            </div>
+
+            <div class="row g-4" id="destinasi-grid">
+
+                <div class="col-md-4 col-sm-6 destination-item alam fade-in-scroll">
+                    <div class="card border-0 shadow-sm h-100 destination-card">
+                        <div class="card-img-top overflow-hidden position-relative">
+                            <img src="./assets/img/jaddih.jpeg"
+                                class="img-fluid w-100" alt="Bukit Jaddih">
+                            <span
+                                class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill">Bangkalan</span>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h4 class="font-playfair mb-2">Bukit Jaddih</h4>
+                            <p class="text-muted small mb-4">Eksotisme bekas tambang kapur putih dengan danau biru
+                                alami.</p>
+                            <button class="btn btn-primary rounded-pill w-100" data-bs-toggle="modal"
+                                data-bs-target="#detailModal" onclick="showDetail('jaddih')">
+                                Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 destination-item alam fade-in-scroll">
+                    <div class="card border-0 shadow-sm h-100 destination-card">
+                        <div class="card-img-top overflow-hidden position-relative">
+                            <img src="./assets/img/toroan.jpeg"
+                                class="img-fluid w-100" alt="Air Terjun Toroan">
+                            <span
+                                class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill">Sampang</span>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h4 class="font-playfair mb-2">Air Terjun Toroan</h4>
+                            <p class="text-muted small mb-4">Air tawar yang jatuh langsung ke laut lepas.</p>
+                            <button class="btn btn-primary rounded-pill w-100" data-bs-toggle="modal"
+                                data-bs-target="#detailModal" onclick="showDetail('toroan')">
+                                Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 destination-item budaya fade-in-scroll">
+                    <div class="card border-0 shadow-sm h-100 destination-card">
+                        <div class="card-img-top overflow-hidden position-relative">
+                            <img src="./assets/img/keraton.png"
+                                class="img-fluid w-100" alt="Keraton Sumenep">
+                            <span
+                                class="badge bg-primary text-white position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill">Sumenep</span>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h4 class="font-playfair mb-2">Museum Keraton</h4>
+                            <p class="text-muted small mb-4">Saksi bisu kejayaan kerajaan Sumenep masa lampau.</p>
+                            <button class="btn btn-primary rounded-pill w-100" data-bs-toggle="modal"
+                                data-bs-target="#detailModal" onclick="showDetail('keraton')">
+                                Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 destination-item alam fade-in-scroll">
+                    <div class="card border-0 shadow-sm h-100 destination-card">
+                        <div class="card-img-top overflow-hidden position-relative">
+                            <img src="./assets/img/gili iyang.jpeg"
+                                class="img-fluid w-100" alt="Gili Iyang">
+                            <span
+                                class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill">Sumenep</span>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h4 class="font-playfair mb-2">Gili Iyang</h4>
+                            <p class="text-muted small mb-4">Pulau dengan kadar oksigen terbaik kedua di dunia.</p>
+                            <button class="btn btn-primary rounded-pill w-100" data-bs-toggle="modal"
+                                data-bs-target="#detailModal" onclick="showDetail('iyang')">
+                                Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 destination-item alam fade-in-scroll">
+                    <div class="card border-0 shadow-sm h-100 destination-card">
+                        <div class="card-img-top overflow-hidden position-relative">
+                            <img src="./assets/img/gili labak.jpeg"
+                                class="img-fluid w-100" alt="Gili Labak">
+                            <span
+                                class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill">Sumenep</span>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h4 class="font-playfair mb-2">Gili Labak</h4>
+                            <p class="text-muted small mb-4">Surga snorkeling dengan air sebening kristal.</p>
+                            <button class="btn btn-primary rounded-pill w-100" data-bs-toggle="modal"
+                                data-bs-target="#detailModal" onclick="showDetail('labak')">
+                                Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 destination-item alam fade-in-scroll">
+                    <div class="card border-0 shadow-sm h-100 destination-card">
+                        <div class="card-img-top overflow-hidden position-relative">
+                            <img src="./assets/img/lon malang.jpeg"
+                                class="img-fluid w-100" alt="Pantai Lon Malang">
+                            <span
+                                class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill">Sampang</span>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h4 class="font-playfair mb-2">Pantai Lon Malang</h4>
+                            <p class="text-muted small mb-4">Pantai pasir putih dengan rimbun pohon cemara udang.</p>
+                            <button class="btn btn-primary rounded-pill w-100" data-bs-toggle="modal"
+                                data-bs-target="#detailModal" onclick="showDetail('lonmalang')">
+                                Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 destination-item alam fade-in-scroll">
+                    <div class="card border-0 shadow-sm h-100 destination-card">
+                        <div class="card-img-top overflow-hidden position-relative">
+                            <img src="./assets/img/bukit tinggi.png"
+                                class="img-fluid w-100" alt="Bukit Tinggi">
+                            <span
+                                class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill">Bangkalan</span>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h4 class="font-playfair mb-2">Bukit Tinggi</h4>
+                            <p class="text-muted small mb-4">Spot foto instagramable di dataran tinggi.</p>
+                            <button class="btn btn-primary rounded-pill w-100" data-bs-toggle="modal"
+                                data-bs-target="#detailModal" onclick="showDetail('bukittinggi')">
+                                Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 destination-item alam fade-in-scroll">
+                    <div class="card border-0 shadow-sm h-100 destination-card">
+                        <div class="card-img-top overflow-hidden position-relative">
+                            <img src="./assets/img/geger.jpeg"
+                                class="img-fluid w-100" alt="Bukit Geger">
+                            <span
+                                class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill">Bangkalan</span>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h4 class="font-playfair mb-2">Bukit Geger</h4>
+                            <p class="text-muted small mb-4">Wisata alam dan religi dengan hutan mahoni yang sejuk.</p>
+                            <button class="btn btn-primary rounded-pill w-100" data-bs-toggle="modal"
+                                data-bs-target="#detailModal" onclick="showDetail('geger')">
+                                Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 destination-item alam fade-in-scroll">
+                    <div class="card border-0 shadow-sm h-100 destination-card">
+                        <div class="card-img-top overflow-hidden position-relative">
+                            <img src="./assets/img/puncak ratu.png"
+                                class="img-fluid w-100" alt="Puncak Ratu">
+                            <span
+                                class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill">Pamekasan</span>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h4 class="font-playfair mb-2">Puncak Ratu</h4>
+                            <p class="text-muted small mb-4">Panorama kota Pamekasan dari ketinggian yang sejuk.</p>
+                            <button class="btn btn-primary rounded-pill w-100" data-bs-toggle="modal"
+                                data-bs-target="#detailModal" onclick="showDetail('ratu')">
+                                Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 destination-item alam fade-in-scroll">
+                    <div class="card border-0 shadow-sm h-100 destination-card">
+                        <div class="card-img-top overflow-hidden position-relative">
+                            <img src="./assets/img/slopeng.jpeg"
+                                class="img-fluid w-100" alt="Pantai Slopeng">
+                            <span
+                                class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill">Sumenep</span>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h4 class="font-playfair mb-2">Pantai Slopeng</h4>
+                            <p class="text-muted small mb-4">Gunung pasir (sand dunes) luas dengan pohon kelapa.</p>
+                            <button class="btn btn-primary rounded-pill w-100" data-bs-toggle="modal"
+                                data-bs-target="#detailModal" onclick="showDetail('slopeng')">
+                                Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 destination-item alam fade-in-scroll">
+                    <div class="card border-0 shadow-sm h-100 destination-card">
+                        <div class="card-img-top overflow-hidden position-relative">
+                            <img src="./assets/img/api.jpeg"
+                                class="img-fluid w-100" alt="Api Tak Kunjung Padam">
+                            <span
+                                class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill">Pamekasan</span>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h4 class="font-playfair mb-2">Api Tak Kunjung Padam</h4>
+                            <p class="text-muted small mb-4">Api abadi yang keluar dari tanah secara alami.</p>
+                            <button class="btn btn-primary rounded-pill w-100" data-bs-toggle="modal"
+                                data-bs-target="#detailModal" onclick="showDetail('api')">
+                                Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 destination-item budaya fade-in-scroll">
+                    <div class="card border-0 shadow-sm h-100 destination-card">
+                        <div class="card-img-top overflow-hidden position-relative">
+                            <img src="./assets/img/masjid.png"
+                                class="img-fluid w-100" alt="Masjid Jami Sumenep">
+                            <span
+                                class="badge bg-primary text-white position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill">Sumenep</span>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h4 class="font-playfair mb-2">Masjid Jami' Sumenep</h4>
+                            <p class="text-muted small mb-4">Ikon arsitektur legendaris perpaduan 4 budaya.</p>
+                            <button class="btn btn-primary rounded-pill w-100" data-bs-toggle="modal"
+                                data-bs-target="#detailModal" onclick="showDetail('masjid')">
+                                Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        </div>
+    </section>
+
+    <section id="peta" class="py-5">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-4 fade-in-scroll">
+                    <h6 class="text-warning fw-bold ls-2 text-uppercase">Lokasi</h6>
+                    <h2 class="display-6 font-playfair fw-bold mb-4">Temukan Rute Terbaikmu</h2>
+                    <p class="text-muted mb-4">
+                        Madura mudah diakses melalui Jembatan Suramadu atau Pelabuhan Kamal.
+                        Gunakan peta ini untuk melihat persebaran lokasi wisata.
+                    </p>
+                    <a href="https://www.google.com/maps?q=Pulau+Madura" target="_blank"
+                        class="btn btn-dark rounded-pill px-4 py-2">
+                        Buka di Google Maps <i class="bi bi-box-arrow-up-right ms-2"></i>
+                    </a>
+                </div>
+                <div class="col-lg-8 fade-in-scroll">
+                    <div class="map-container shadow-lg rounded-4 overflow-hidden">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d506443.6543337138!2d112.99347719896243!3d-7.068560835960089!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd77e5a32284023%3A0x5a168a4101673c33!2sPulau%20Madura!5e0!3m2!1sid!2sid!4v1708410000000!5m2!1sid!2sid"
+                            width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg overflow-hidden">
+
+                <div class="position-relative">
+                    <img id="modalImage" src="" class="w-100 object-fit-cover" style="height: 350px;"
+                        alt="Detail Wisata">
+                    <button type="button"
+                        class="btn-close btn-close-white position-absolute top-0 end-0 m-3 bg-dark p-2 rounded-circle opacity-75"
+                        data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body p-4 p-lg-5">
+                    <div class="mb-4">
+                        <span id="modalCategory" class="badge bg-warning text-dark mb-2">Kategori</span>
+                        <h2 id="modalTitle" class="font-playfair fw-bold display-6">Nama Wisata</h2>
+                        <p class="text-muted mb-0"><i class="bi bi-geo-alt-fill text-danger me-2"></i><span
+                                id="modalLocation">Lokasi</span></p>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-lg-7">
+                            <h5 class="fw-bold mb-3 border-bottom pb-2 d-inline-block border-warning">Tentang Destinasi
+                            </h5>
+                            <p id="modalDesc" class="text-secondary lh-lg text-justify">
+                            </p>
+                        </div>
+
+                        <div class="col-lg-5">
+                            <div class="bg-light p-4 rounded-4 h-100">
+                                <h6 class="fw-bold mb-3">Informasi Praktis</h6>
+                                <ul class="list-unstyled small mb-4">
+                                    <li class="mb-3 d-flex justify-content-between border-bottom pb-2">
+                                        <span class="text-muted">Tiket Masuk:</span>
+                                        <span class="fw-bold text-dark" id="modalPrice">-</span>
+                                    </li>
+                                    <li class="mb-3 d-flex justify-content-between border-bottom pb-2">
+                                        <span class="text-muted">Jam Buka:</span>
+                                        <span class="fw-bold text-dark" id="modalHours">-</span>
+                                    </li>
+                                </ul>
+
+                                <div class="d-grid gap-2">
+                                    <a id="modalWaLink" href="#" target="_blank"
+                                        class="btn btn-success rounded-pill py-2">
+                                        <i class="bi bi-whatsapp me-2"></i>Chat Pemandu
+                                    </a>
+                                    <button type="button" class="btn btn-outline-secondary rounded-pill py-2"
+                                        data-bs-dismiss="modal">Tutup</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="kontak" class="bg-dark text-white pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row g-4 justify-content-between">
+                <div class="col-lg-4 col-md-6">
+                    <h3 class="font-playfair fw-bold mb-3">WISMA <span class="text-warning">.</span></h3>
+                    <p class="text-white-50 small lh-lg">
+                        Inovasi platform digital generasi muda untuk optimalisasi pariwisata dan
+                        pelestarian budaya Madura menuju Indonesia Berkelanjutan.
+                    </p>
+                    <div class="mt-4">
+                        <a href="#" class="social-icon me-2"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon me-2"><i class="bi bi-tiktok"></i></a>
+                        <a href="#" class="social-icon me-2"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="font-playfair mb-4 text-warning">Jelajahi</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="#home">Beranda</a></li>
+                        <li class="mb-2"><a href="#destinasi">Destinasi Alam</a></li>
+                        <li class="mb-2"><a href="#destinasi">Budaya & Religi</a></li>
+                        <li class="mb-2"><a href="#peta">Peta Lokasi</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="font-playfair mb-4 text-warning">Hubungi Kami</h5>
+                    <ul class="list-unstyled text-white-50">
+                        <li class="mb-3 d-flex">
+                            <i class="bi bi-geo-alt me-3 text-warning"></i>
+                            <span>Universitas Trunojoyo Madura, Bangkalan</span>
+                        </li>
+                        <li class="mb-3 d-flex">
+                            <i class="bi bi-envelope me-3 text-warning"></i>
+                            <span>halo@wismamadura.id</span>
+                        </li>
+                        <li class="mb-3 d-flex">
+                            <i class="bi bi-whatsapp me-3 text-warning"></i>
+                            <span>+62 856-5083-4520 (Admin)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="border-secondary my-5">
+
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="small text-white-50 mb-0">© 2025 WISMA Madura. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="small text-white-50 mb-0">Dibuat dengan oleh Mahasiswa UTM</p>
+                </div>
+            </div>
+        </div>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

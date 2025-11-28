@@ -1,0 +1,202 @@
+/* --- GENERAL SETUP --- */
+:root {
+    --primary-color: #800000; /* Maroon Mewah */
+    --accent-color: #D4AF37;  /* Gold */
+    --dark-bg: #1a1a1a;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fdfdfd;
+    color: #333;
+}
+
+.font-playfair {
+    font-family: 'Playfair Display', serif;
+}
+
+.font-poppins {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+    transition: all 0.4s ease;
+    background: transparent; /* Awalnya transparan */
+}
+
+.navbar.scrolled {
+    background: var(--primary-color); /* Berubah jadi Maroon saat discroll */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+}
+
+.nav-link {
+    font-weight: 400;
+    margin-left: 15px;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+}
+
+/* --- HERO SECTION --- */
+#home {
+    background: url('https://images.unsplash.com/photo-1596401057633-5600e2d70532?q=80&w=1935&auto=format&fit=crop') no-repeat center center/cover;
+    /* Gambar dummy bukit kapur/pantai, nanti diganti aset asli */
+}
+
+.overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Gelapkan gambar agar teks putih terbaca */
+}
+
+.ls-2 {
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+/* --- ANIMATION (Simple Fade In) --- */
+.fade-in-up {
+    animation: fadeInUp 1.2s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* --- DESTINATION SECTION --- */
+
+/* Garis kecil di bawah judul */
+.divider {
+    width: 80px;
+    height: 3px;
+    border-radius: 5px;
+}
+
+/* Filter Buttons Style */
+.btn-filter {
+    border: 1px solid #ddd;
+    border-radius: 50px;
+    padding: 10px 25px;
+    color: #555;
+    font-weight: 500;
+    transition: all 0.3s;
+    background: white;
+}
+
+.btn-filter:hover, .btn-filter.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 5px 15px rgba(128, 0, 0, 0.2);
+}
+
+/* Card Styling */
+.destination-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.destination-card:hover {
+    transform: translateY(-10px); /* Efek kartu naik saat di-hover */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+}
+
+.destination-card img {
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.destination-card:hover img {
+    transform: scale(1.05); /* Efek zoom gambar halus */
+}
+
+/* Button Outline Primary Override (Maroon) */
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* --- SCROLL ANIMATION UTILITY --- */
+.fade-in-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- MAP SECTION --- */
+.map-container iframe {
+    filter: grayscale(20%) contrast(1.1); /* Memberi efek warna peta agak estetik/tidak terlalu kuning */
+    transition: filter 0.3s;
+}
+
+.map-container:hover iframe {
+    filter: grayscale(0%); /* Saat di-hover, warna peta kembali normal */
+}
+
+/* --- FOOTER --- */
+footer {
+    background-color: #1a1a1a; /* Hitam Elegan */
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--accent-color); /* Berubah jadi warna Emas */
+    padding-left: 5px; /* Efek geser sedikit */
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+    background: var(--accent-color);
+    color: #1a1a1a;
+    transform: translateY(-3px);
+}
+
+/* Garis pemisah halus */
+hr.border-secondary {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
